@@ -1,0 +1,932 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>SMART SYSTEM LABORATORY</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- ICON -->
+  <link rel="stylesheet"
+  href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+
+      min-height:100vh;
+
+      overflow-x:hidden;
+
+      font-family:'Poppins',sans-serif;
+
+      color:white;
+
+      background:
+      linear-gradient(rgba(2,6,23,0.95), rgba(2,6,23,0.97)),
+      url('https://www.transparenttextures.com/patterns/cubes.png'),
+
+      radial-gradient(circle at top left,#2563eb 0%,transparent 35%),
+      radial-gradient(circle at bottom right,#06b6d4 0%,transparent 35%),
+      linear-gradient(135deg,#020617,#0f172a,#111827);
+
+      background-size:cover;
+      background-attachment:fixed;
+
+      position:relative;
+    }
+
+    /* ====================================
+       BLUEPRINT GRID
+    ===================================== */
+
+    body::before{
+
+      content:'';
+
+      position:fixed;
+
+      width:100%;
+      height:100%;
+
+      background-image:
+
+      linear-gradient(rgba(56,189,248,0.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(56,189,248,0.06) 1px, transparent 1px);
+
+      background-size:45px 45px;
+
+      z-index:-2;
+    }
+
+    /* ====================================
+       RGB ANIMATION
+    ===================================== */
+
+    @keyframes rgbGlow{
+
+      0%{
+        box-shadow:
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+      }
+
+      25%{
+        box-shadow:
+        0 0 20px #00ffcc,
+        0 0 40px #00ffcc;
+      }
+
+      50%{
+        box-shadow:
+        0 0 20px #00aaff,
+        0 0 40px #00aaff;
+      }
+
+      75%{
+        box-shadow:
+        0 0 20px #ae00ff,
+        0 0 40px #ae00ff;
+      }
+
+      100%{
+        box-shadow:
+        0 0 20px #ff0000,
+        0 0 40px #ff0000;
+      }
+    }
+
+    /* ====================================
+       ROTATING GEARS
+    ===================================== */
+
+    .gear{
+
+      position:fixed;
+
+      z-index:-1;
+
+      color:rgba(56,189,248,0.07);
+
+      animation:rotateGear linear infinite;
+
+      user-select:none;
+    }
+
+    .gear1{
+
+      font-size:340px;
+
+      top:3%;
+      left:2%;
+
+      animation-duration:30s;
+    }
+
+    .gear2{
+
+      font-size:460px;
+
+      bottom:-5%;
+      right:-3%;
+
+      animation-duration:45s;
+    }
+
+    .gear3{
+
+      font-size:230px;
+
+      top:55%;
+      left:40%;
+
+      animation-duration:20s;
+    }
+
+    @keyframes rotateGear{
+
+      from{
+        transform:rotate(0deg);
+      }
+
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    /* ====================================
+       PARTICLES
+    ===================================== */
+
+    .particle{
+
+      position:fixed;
+
+      border-radius:50%;
+
+      background:rgba(56,189,248,0.12);
+
+      filter:blur(3px);
+
+      z-index:-1;
+
+      animation:floatParticle linear infinite;
+    }
+
+    .particle1{
+      width:130px;
+      height:130px;
+      top:15%;
+      left:20%;
+      animation-duration:15s;
+    }
+
+    .particle2{
+      width:190px;
+      height:190px;
+      bottom:10%;
+      left:8%;
+      animation-duration:20s;
+    }
+
+    .particle3{
+      width:90px;
+      height:90px;
+      top:70%;
+      right:18%;
+      animation-duration:10s;
+    }
+
+    @keyframes floatParticle{
+
+      0%{
+        transform:translateY(0px);
+      }
+
+      50%{
+        transform:translateY(-30px);
+      }
+
+      100%{
+        transform:translateY(0px);
+      }
+    }
+
+    /* ====================================
+       LOADING SCREEN
+    ===================================== */
+
+    #loadingScreen{
+
+      position:fixed;
+
+      width:100%;
+      height:100%;
+
+      background:#020617;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-direction:column;
+
+      z-index:999999;
+
+      animation:fadeOut 1s ease forwards;
+      animation-delay:3s;
+    }
+
+    .loader{
+
+      width:170px;
+      height:170px;
+
+      border-radius:50%;
+
+      border:8px solid rgba(255,255,255,0.08);
+      border-top:8px solid #38bdf8;
+
+      animation:
+      spin 1s linear infinite,
+      rgbGlow 5s linear infinite;
+
+      margin-bottom:35px;
+    }
+
+    @keyframes spin{
+
+      100%{
+        transform:rotate(360deg);
+      }
+    }
+
+    @keyframes fadeOut{
+
+      to{
+        opacity:0;
+        visibility:hidden;
+      }
+    }
+
+    .loading-title{
+
+      font-family:'Orbitron',sans-serif;
+
+      font-size:32px;
+
+      font-weight:800;
+
+      letter-spacing:4px;
+
+      margin-bottom:10px;
+    }
+
+    .loading-sub{
+
+      color:#94a3b8;
+
+      letter-spacing:2px;
+    }
+
+    /* ====================================
+       MAIN SECTION
+    ===================================== */
+
+    .hero{
+
+      width:100%;
+
+      min-height:100vh;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      padding:40px;
+    }
+
+    .hero-container{
+
+      width:100%;
+      max-width:1500px;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(18px);
+
+      border-radius:40px;
+
+      padding:60px;
+
+      position:relative;
+
+      overflow:hidden;
+
+      box-shadow:
+      0 20px 70px rgba(0,0,0,0.5);
+
+      animation:rgbGlow 8s linear infinite;
+    }
+
+    .hero-container::before{
+
+      content:'';
+
+      position:absolute;
+
+      width:500px;
+      height:500px;
+
+      background:rgba(56,189,248,0.06);
+
+      border-radius:50%;
+
+      top:-250px;
+      right:-250px;
+    }
+
+    /* ====================================
+       HEADER
+    ===================================== */
+
+    .header{
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      flex-wrap:wrap;
+
+      gap:30px;
+
+      margin-bottom:70px;
+    }
+
+    .logo{
+
+      width:150px;
+      height:150px;
+
+      object-fit:contain;
+
+      transition:0.5s;
+
+      filter:
+      drop-shadow(0 0 20px rgba(56,189,248,0.5));
+    }
+
+    .logo:hover{
+
+      transform:
+      translateY(-10px)
+      scale(1.08)
+      rotate(5deg);
+    }
+
+    .header-center{
+      text-align:center;
+      flex:1;
+    }
+
+    .main-title{
+
+      font-family:'Orbitron',sans-serif;
+
+      font-size:76px;
+
+      font-weight:800;
+
+      line-height:1.1;
+
+      background:
+      linear-gradient(to right,#38bdf8,#ffffff);
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+      margin-bottom:18px;
+
+      text-shadow:
+      0 0 40px rgba(56,189,248,0.4);
+    }
+
+    .subtitle{
+
+      font-size:18px;
+
+      color:#cbd5e1;
+
+      letter-spacing:2px;
+    }
+
+    /* ====================================
+       DIGITAL CLOCK
+    ===================================== */
+
+    .clock-box{
+
+      margin-top:30px;
+
+      display:inline-block;
+
+      padding:16px 35px;
+
+      border-radius:20px;
+
+      background:rgba(255,255,255,0.05);
+
+      border:1px solid rgba(56,189,248,0.2);
+
+      font-family:'Orbitron',sans-serif;
+
+      font-size:28px;
+
+      font-weight:700;
+
+      letter-spacing:3px;
+
+      animation:rgbGlow 8s linear infinite;
+    }
+
+    /* ====================================
+       DASHBOARD GRID
+    ===================================== */
+
+    .menu-grid{
+
+      display:grid;
+
+      grid-template-columns:
+      repeat(auto-fit,minmax(320px,1fr));
+
+      gap:35px;
+    }
+
+    .menu-card{
+
+      position:relative;
+
+      background:
+      rgba(255,255,255,0.05);
+
+      border:
+      1px solid rgba(255,255,255,0.08);
+
+      backdrop-filter:blur(20px);
+
+      border-radius:35px;
+
+      padding:40px;
+
+      overflow:hidden;
+
+      transition:0.5s;
+
+      box-shadow:
+      0 15px 45px rgba(0,0,0,0.35);
+    }
+
+    .menu-card:hover{
+
+      transform:
+      translateY(-15px)
+      scale(1.03);
+
+      border:
+      1px solid rgba(56,189,248,0.45);
+
+      animation:rgbGlow 4s linear infinite;
+    }
+
+    .menu-card::before{
+
+      content:'';
+
+      position:absolute;
+
+      width:240px;
+      height:240px;
+
+      background:
+      rgba(56,189,248,0.08);
+
+      border-radius:50%;
+
+      top:-120px;
+      right:-120px;
+    }
+
+    .menu-icon{
+
+      width:95px;
+      height:95px;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+
+      border-radius:28px;
+
+      background:
+      linear-gradient(135deg,#38bdf8,#2563eb);
+
+      font-size:42px;
+
+      margin-bottom:30px;
+
+      animation:rgbGlow 8s linear infinite;
+    }
+
+    .menu-title{
+
+      font-size:28px;
+      font-weight:700;
+
+      margin-bottom:18px;
+    }
+
+    .menu-desc{
+
+      color:#cbd5e1;
+
+      line-height:1.9;
+
+      font-size:15px;
+
+      margin-bottom:35px;
+    }
+
+    .menu-btn{
+
+      width:100%;
+
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      gap:12px;
+
+      padding:18px;
+
+      border:none;
+
+      border-radius:18px;
+
+      text-decoration:none;
+
+      background:
+      linear-gradient(135deg,#38bdf8,#2563eb);
+
+      color:white;
+
+      font-weight:600;
+
+      transition:0.4s;
+
+      margin-bottom:15px;
+    }
+
+    .menu-btn:hover{
+
+      transform:translateY(-4px);
+
+      animation:rgbGlow 3s linear infinite;
+    }
+
+    /* ====================================
+       FOOTER
+    ===================================== */
+
+    .footer{
+
+      margin-top:80px;
+
+      text-align:center;
+
+      color:#94a3b8;
+
+      font-size:14px;
+
+      letter-spacing:1px;
+    }
+
+    /* ====================================
+       RESPONSIVE
+    ===================================== */
+
+    @media(max-width:768px){
+
+      .hero{
+        padding:20px;
+      }
+
+      .hero-container{
+        padding:35px;
+      }
+
+      .main-title{
+        font-size:42px;
+      }
+
+      .subtitle{
+        font-size:14px;
+      }
+
+      .logo{
+        width:100px;
+        height:100px;
+      }
+
+      .menu-card{
+        padding:30px;
+      }
+
+      .menu-title{
+        font-size:22px;
+      }
+
+      .clock-box{
+        font-size:18px;
+      }
+    }
+
+  </style>
+
+</head>
+
+<body>
+
+  <!-- GEARS -->
+
+  <div class="gear gear1">⚙</div>
+  <div class="gear gear2">⚙</div>
+  <div class="gear gear3">⚙</div>
+
+  <!-- PARTICLES -->
+
+  <div class="particle particle1"></div>
+  <div class="particle particle2"></div>
+  <div class="particle particle3"></div>
+
+  <!-- LOADING -->
+
+  <div id="loadingScreen">
+
+    <div class="loader"></div>
+
+    <div class="loading-title">
+      SMART SYSTEM
+    </div>
+
+    <div class="loading-sub">
+      INDUSTRIAL CNC DASHBOARD
+    </div>
+
+  </div>
+
+  <!-- MAIN -->
+
+  <section class="hero">
+
+    <div class="hero-container">
+
+      <!-- HEADER -->
+
+      <div class="header">
+
+        <!-- LOGO POLSRI -->
+
+        <img
+        class="logo"
+        src="https://drive.google.com/thumbnail?id=1EWgGKHiApLYFxnqZlHLS747h4LdOxg4z&sz=w1000">
+
+        <!-- CENTER -->
+
+        <div class="header-center">
+
+          <div class="main-title">
+            SMART SYSTEM<br>
+            LABORATORY
+          </div>
+
+          <div class="subtitle">
+            INDUSTRIAL FUTURISTIC CNC DASHBOARD • TEKNIK MESIN POLSRI
+          </div>
+
+          <!-- CLOCK -->
+
+          <div class="clock-box" id="clock">
+            00:00:00
+          </div>
+
+        </div>
+
+        <!-- LOGO MESIN -->
+
+        <img
+        class="logo"
+        src="https://drive.google.com/thumbnail?id=1qiy0_Xzq4jyXktffyyCoEyW0b9C-mAgt&sz=w1000">
+
+      </div>
+
+      <!-- MENU -->
+
+      <div class="menu-grid">
+
+        <!-- CARD 1 -->
+
+        <div class="menu-card">
+
+          <div class="menu-icon">
+            <i class="fa-solid fa-file-signature"></i>
+          </div>
+
+          <div class="menu-title">
+            FORMULIR PENGGUNAAN MESIN
+          </div>
+
+          <div class="menu-desc">
+            Sistem digital peminjaman dan penggunaan mesin CNC Laboratorium Teknik Mesin POLSRI secara online dan realtime.
+          </div>
+
+          <a class="menu-btn"
+          href="https://script.google.com/macros/s/AKfycbya2jwE8GjZVQPvux3UdbiDMDC8jlKpAdSIdxf5hs--xmzMc8AGGL2Va0dt-6_K1yH2/exec"
+          target="_blank">
+
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Sistem
+
+          </a>
+
+        </div>
+
+        <!-- CARD 2 -->
+
+        <div class="menu-card">
+
+          <div class="menu-icon">
+            <i class="fa-solid fa-calculator"></i>
+          </div>
+
+          <div class="menu-title">
+            AI CALCULATOR MILLING
+          </div>
+
+          <div class="menu-desc">
+            Kalkulator pintar CNC Milling untuk membantu perhitungan machining parameter secara cepat dan efisien.
+          </div>
+
+          <a class="menu-btn"
+          href="https://cnc-polsri-mesin.github.io/Kalkulator-CNC-Polsri-Mill/"
+          target="_blank">
+
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Kalkulator
+
+          </a>
+
+        </div>
+
+        <!-- CARD 3 -->
+
+        <div class="menu-card">
+
+          <div class="menu-icon">
+            <i class="fa-solid fa-microchip"></i>
+          </div>
+
+          <div class="menu-title">
+            AI CALCULATOR TURNING
+          </div>
+
+          <div class="menu-desc">
+            Sistem kalkulator CNC Turning berbasis web untuk mendukung pembelajaran dan proses manufaktur presisi.
+          </div>
+
+          <a class="menu-btn"
+          href="https://cnc-polsri-mesin.github.io/Kalkulator-CNC-Polsri-Turn/"
+          target="_blank">
+
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka Kalkulator
+
+          </a>
+
+        </div>
+
+        <!-- CARD 4 -->
+
+        <div class="menu-card">
+
+          <div class="menu-icon">
+            <i class="fa-solid fa-book-open"></i>
+          </div>
+
+          <div class="menu-title">
+            SOP MESIN CNC
+          </div>
+
+          <div class="menu-desc">
+            Pusat SOP digital Laboratorium CNC yang memuat panduan penggunaan, keselamatan kerja, dan prosedur operasional mesin.
+          </div>
+
+          <a class="menu-btn"
+          href="https://cnc-polsri-mesin.github.io/CNC-SOP/"
+          target="_blank">
+
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            Buka SOP
+
+          </a>
+
+        </div>
+
+        <!-- CARD 5 -->
+
+        <div class="menu-card">
+
+          <div class="menu-icon">
+            <i class="fa-solid fa-file-pdf"></i>
+          </div>
+
+          <div class="menu-title">
+            JOBSHEET CNC
+          </div>
+
+          <div class="menu-desc">
+            Pusat jobsheet CNC digital yang berisi modul praktik, panduan pengerjaan, serta dokumen pembelajaran machining CNC untuk mahasiswa Teknik Mesin POLSRI.
+          </div>
+
+          <a class="menu-btn"
+          href="https://drive.google.com/file/d/1NT3OVPtMAttwJ5LrsW6nIbfvLm7HaC5C/preview"
+          target="_blank">
+
+            <i class="fa-solid fa-book"></i>
+            Buka Jobsheet
+
+          </a>
+
+          <a class="menu-btn"
+          href="https://drive.google.com/uc?export=download&id=1NT3OVPtMAttwJ5LrsW6nIbfvLm7HaC5C"
+          target="_blank">
+
+            <i class="fa-solid fa-download"></i>
+            Download PDF
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- FOOTER -->
+
+      <div class="footer">
+        © 2025 SMART SYSTEM LABORATORY • TEKNIK MESIN POLSRI
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- CLOCK SCRIPT -->
+
+  <script>
+
+    function updateClock(){
+
+      const now = new Date();
+
+      const hours = String(now.getHours()).padStart(2,'0');
+      const minutes = String(now.getMinutes()).padStart(2,'0');
+      const seconds = String(now.getSeconds()).padStart(2,'0');
+
+      document.getElementById('clock').innerHTML =
+      `${hours}:${minutes}:${seconds}`;
+    }
+
+    setInterval(updateClock,1000);
+
+    updateClock();
+
+  </script>
+
+</body>
+</html>
